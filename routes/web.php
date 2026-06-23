@@ -31,5 +31,23 @@ Route::get('/peminjaman', [PeminjamanController::class, 'index'])->name('peminja
 Route::get('/peminjaman/create', [PeminjamanController::class, 'create'])->name('peminjaman.create');
 Route::post('/peminjaman/store', [PeminjamanController::class, 'store'])->name('peminjaman.store');
 
+
+// user_riwayat peminjaman
+Route::get('/riwayat-peminjaman', [UserController::class, 'riwayat'])
+    ->name('riwayat.peminjaman');
+
+//user manage
+Route::get('/user/{id}/peminjaman', [UserController::class, 'detailPeminjaman'])
+    ->name('user.peminjaman');
+
 Route::get('/UserManage', [UserController::class,'index'])
     ->name('usermanage');
+
+Route::get('/user/{id}/edit', [UserController::class, 'edit'])
+    ->name('user.edit');
+
+Route::put('/user/{id}', [UserController::class, 'update'])
+    ->name('user.update');
+
+Route::delete('/user/{id}', [UserController::class, 'destroy'])
+    ->name('user.delete');

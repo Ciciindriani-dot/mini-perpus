@@ -1,38 +1,81 @@
 @extends('layouts.app')
+
 @section('title')
     Kelola User
 @endsection
 
 @section('content')
+
 <div class="main-content">
-    <table class="table table-bordered" id="myTable">
-        <div class="card">
-            <div class="card-header">
+
+    <div class="card">
+
+        <div class="card-header">
+            <h4>Kelola User</h4>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered text-center align-middle" id="myTable">
                 <thead>
                     <tr>
-                        <th>No</th>
-                        <th>judul</th>
-                        <th>Pengarang</th>
-                        <th>Penerbit</th>
-                        <th>stok</th>
+                        <th style="text-align: center;">No</th>
+                        <th style="text-align: center;">Nama</th>
+                        <th style="text-align: center;">Email</th>
+                        <th style="text-align: center;">Action</th>
                     </tr>
-                </thead>
-            </div>
-            <div class="card-body">
+            </thead>
+
                 <tbody>
-                    
+
+                    @foreach ($users as $item)
                     <tr>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
+
+                        <td>{{ $loop->iteration }}</td>
+
+                        <td>{{ $item->name }}</td>
+
+                        <td>{{ $item->email }}</td>
+
+                        <td class="text-center">
+
+    <a href="{{ route('user.peminjaman', $item->id) }}"
+       class="btn btn-info btn-sm">
+       Detail
+    </a>
+
+    <a href="{{ route('user.edit', $item->id) }}"
+       class="btn btn-warning btn-sm">
+       Edit
+    </a>
+
+    <form action="{{ route('user.delete', $item->id) }}"
+          method="POST"
+          style="display:inline-block;">
+
+        @csrf
+        @method('DELETE')
+
+        <button type="submit"
+                class="btn btn-danger btn-sm"
+                onclick="return confirm('Yakin hapus user?')">
+            Hapus
+        </button>
+
+    </form>
+
+</td>
                     </tr>
+                    @endforeach
+
                 </tbody>
-            </div>
+
+            </table>
+
         </div>
-    </table>
+
+    </div>
+
 </div>
 
-    
 @endsection

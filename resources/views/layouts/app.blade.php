@@ -100,9 +100,11 @@
                                             <a href="{{ route('databuku') }}"><i
                                                     class="fas fa-book"></i><span>Buku</span></a>
                                         </li>
+                                        
                                         <li class="active">
-                                            <a href="{{ route('peminjaman') }}"><i
-                                                    class="fas fa-book"></i><span>pinjaman</span></a>
+                                             <a href="{{ route('riwayat.peminjaman') }}"><i
+                                                    class="fas fa-book"></i><span>Riwayat Peminjaman</span>
+                                            </a>
                                         </li>
                                     @endrole
                             </aside>
